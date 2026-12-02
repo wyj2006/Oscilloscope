@@ -3,7 +3,7 @@
   "type": "PLATFORM",
   "configuration": {
     "description": "",
-    "xsa": "../../hardware/system.xsa",
+    "xsa": "../../build/system.xsa",
     "xsaPathInPlatform": "platform/hw/system.xsa",
     "emulationXsa": "",
     "emulationXsaPathInPlatform": "",

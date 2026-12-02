@@ -20,7 +20,7 @@
         };
 
         cpus_a9: cpus-a9@0 {
-                phandle = <0x29>;
+                phandle = <0x2a>;
                 #address-cells = <0x1>;
                 #size-cells = <0x0>;
                 compatible = "cpus,cluster";
@@ -47,6 +47,7 @@
                  <0xf8f00000 &ps7_scuc_0 0xf8f00000 0xfd>,
                  <0xf8f00600 &scutimer 0xf8f00600 0x20>,
                  <0xf8f00620 &scuwdt 0xf8f00620 0xe0>,
+                 <0xe0100000 &sdhci0 0xe0100000 0x1000>,
                  <0xf8000000 &slcr 0xf8000000 0x1000>,
                  <0xe0000000 &uart0 0xe0000000 0x1000>,
                  <0xf8007100 &adc 0xf8007100 0x21>;
@@ -54,7 +55,7 @@
                 #ranges-size-cells = <0x1>;
 
                 ps7_cortexa9_0: cpu@0 {
-                        phandle = <0x25>;
+                        phandle = <0x26>;
                         compatible = "arm,cortex-a9";
                         device_type = "cpu";
                         reg = <0x0>;
@@ -74,7 +75,7 @@
                 };
 
                 ps7_cortexa9_1: cpu@1 {
-                        phandle = <0x27>;
+                        phandle = <0x28>;
                         compatible = "arm,cortex-a9";
                         device_type = "cpu";
                         reg = <0x1>;
@@ -91,7 +92,7 @@
         };
 
         fpga_full: fpga-region {
-                phandle = <0x2a>;
+                phandle = <0x2b>;
                 compatible = "fpga-region";
                 fpga-mgr = <&devcfg>;
                 #address-cells = <0x1>;
@@ -107,7 +108,7 @@
         };
 
         regulator_vccpint: fixedregulator {
-                phandle = <0x1c>;
+                phandle = <0x1d>;
                 compatible = "regulator-fixed";
                 regulator-name = "VCCPINT";
                 regulator-min-microvolt = <0xf4240>;
@@ -131,7 +132,7 @@
                                 reg = <0x0>;
 
                                 replicator_out_port0: endpoint {
-                                        phandle = <0x21>;
+                                        phandle = <0x22>;
                                         remote-endpoint = <&tpiu_in_port>;
                                 };
                         };
@@ -140,7 +141,7 @@
                                 reg = <0x1>;
 
                                 replicator_out_port1: endpoint {
-                                        phandle = <0x20>;
+                                        phandle = <0x21>;
                                         remote-endpoint = <&etb_in_port>;
                                 };
                         };
@@ -151,7 +152,7 @@
                         port {
 
                                 replicator_in_port0: endpoint {
-                                        phandle = <0x22>;
+                                        phandle = <0x23>;
                                         remote-endpoint = <&funnel_out_port>;
                                 };
                         };
@@ -168,7 +169,7 @@
                 ranges;
 
                 adc: adc@f8007100 {
-                        phandle = <0x1a>;
+                        phandle = <0x1b>;
                         compatible = "xlnx,zynq-xadc-1.00.a";
                         reg = <0xf8007100 0x20>;
                         interrupts = <0x0 0x7 0x4>;
@@ -180,7 +181,7 @@
                 };
 
                 gpio0: gpio@e000a000 {
-                        phandle = <0x2d>;
+                        phandle = <0x2e>;
                         compatible = "xlnx,zynq-gpio-1.0";
                         #gpio-cells = <0x2>;
                         clocks = <&clkc 0x2a>;
@@ -230,7 +231,7 @@
                 };
 
                 ocm: sram@fffc0000 {
-                        phandle = <0x30>;
+                        phandle = <0x31>;
                         compatible = "mmio-sram";
                         reg = <0xfffc0000 0x10000>;
                         #address-cells = <0x1>;
@@ -243,7 +244,7 @@
                 };
 
                 uart0: serial@e0000000 {
-                        phandle = <0x19>;
+                        phandle = <0x1a>;
                         compatible = "xlnx,xuartps", "cdns,uart-r1p8";
                         status = "okay";
                         clocks = <&clkc 0x17>,
@@ -262,8 +263,26 @@
                         xlnx,name = "ps7_uart_0";
                 };
 
-                slcr: slcr@f8000000 {
+                sdhci0: mmc@e0100000 {
                         phandle = <0x18>;
+                        compatible = "arasan,sdhci-8.9a";
+                        status = "okay";
+                        clock-names = "clk_xin", "clk_ahb";
+                        clocks = <&clkc 0x15>,
+                         <&clkc 0x20>;
+                        interrupt-parent = <&intc>;
+                        interrupts = <0x0 0x18 0x4>;
+                        reg = <0xe0100000 0x1000>;
+                        xlnx,has-power = <0x0>;
+                        xlnx,ip-name = "ps7_sdio";
+                        xlnx,sdio-clk-freq-hz = <0x5f5e100>;
+                        xlnx,has-wp = <0x0>;
+                        xlnx,has-cd = <0x1>;
+                        xlnx,name = "ps7_sd_0";
+                };
+
+                slcr: slcr@f8000000 {
+                        phandle = <0x19>;
                         bootph-all;
                         #address-cells = <0x1>;
                         #size-cells = <0x1>;
@@ -275,7 +294,7 @@
                         xlnx,name = "ps7_slcr_0";
 
                         clkc: clkc@100 {
-                                phandle = <0x1b>;
+                                phandle = <0x1c>;
                                 bootph-all;
                                 #clock-cells = <0x1>;
                                 compatible = "xlnx,ps7-clkc";
@@ -466,7 +485,7 @@
                                 port {
 
                                         etb_in_port: endpoint {
-                                                phandle = <0x1e>;
+                                                phandle = <0x1f>;
                                                 remote-endpoint = <&replicator_out_port1>;
                                         };
                                 };
@@ -486,7 +505,7 @@
                                 port {
 
                                         tpiu_in_port: endpoint {
-                                                phandle = <0x1d>;
+                                                phandle = <0x1e>;
                                                 remote-endpoint = <&replicator_out_port0>;
                                         };
                                 };
@@ -506,7 +525,7 @@
                                 port {
 
                                         funnel_out_port: endpoint {
-                                                phandle = <0x1f>;
+                                                phandle = <0x20>;
                                                 remote-endpoint = <&replicator_in_port0>;
                                         };
                                 };
@@ -520,7 +539,7 @@
                                         reg = <0x0>;
 
                                         funnel0_in_port0: endpoint {
-                                                phandle = <0x26>;
+                                                phandle = <0x27>;
                                                 remote-endpoint = <&ptm0_out_port>;
                                         };
                                 };
@@ -529,7 +548,7 @@
                                         reg = <0x1>;
 
                                         funnel0_in_port1: endpoint {
-                                                phandle = <0x28>;
+                                                phandle = <0x29>;
                                                 remote-endpoint = <&ptm1_out_port>;
                                         };
                                 };
@@ -554,7 +573,7 @@
                                 port {
 
                                         ptm0_out_port: endpoint {
-                                                phandle = <0x23>;
+                                                phandle = <0x24>;
                                                 remote-endpoint = <&funnel0_in_port0>;
                                         };
                                 };
@@ -575,7 +594,7 @@
                                 port {
 
                                         ptm1_out_port: endpoint {
-                                                phandle = <0x24>;
+                                                phandle = <0x25>;
                                                 remote-endpoint = <&funnel0_in_port1>;
                                         };
                                 };
@@ -746,6 +765,7 @@
                 mc = "/axi/memory-controller@f8006000";
                 ocm = "/axi/sram@fffc0000";
                 uart0 = "/axi/serial@e0000000";
+                sdhci0 = "/axi/mmc@e0100000";
                 slcr = "/axi/slcr@f8000000";
                 clkc = "/axi/slcr@f8000000/clkc@100";
                 rstc = "/axi/slcr@f8000000/rstc@200";

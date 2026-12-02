@@ -1,0 +1,5 @@
+PETALINUX_VER=2026.2
+HARDWARE_PATH=/mnt/d/codes/oscilloscope/software/platform/hw/sdt/system-top.dts
+HDF_EXT=sdt
+VALIDATE_HW_CHKSUM=1
+YOCTO_SDK=1b8ba5d5745ac7023d024e922c3785c6fb55e775a28a7059c79207c02fa364a7

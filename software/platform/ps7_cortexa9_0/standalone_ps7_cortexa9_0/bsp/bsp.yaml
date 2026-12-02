@@ -1,7 +1,7 @@
 sdt: hw_artifacts/ps7_cortexa9_0_baremetal.dts
 family: Zynq
-path: D:/Codes/Oscilloscope/software/platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp
-config: None
+path: D:\Codes\Oscilloscope\software\platform\ps7_cortexa9_0\standalone_ps7_cortexa9_0\bsp
+config: default
 os: standalone
 os_info:
   standalone:
@@ -189,6 +189,10 @@ drv_info:
     driver: scuwdt
     ip_name: ps7_scuwdt
     path: D:\AMDDesignTools\2026.2\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\scuwdt_v2_8
+  ps7_sd_0:
+    driver: sdps
+    ip_name: ps7_sdio
+    path: D:\AMDDesignTools\2026.2\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\sdps_v4_7
   ps7_slcr_0: None
   ps7_uart_0:
     driver: uartps
