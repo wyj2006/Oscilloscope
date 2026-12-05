@@ -3770,8 +3770,10 @@ CONFIG_Init-manager-sysvinit=y
 #
 # user packages 
 #
+CONFIG_displayer=y
 # CONFIG_gpio-demo is not set
 # CONFIG_peekpoke is not set
+CONFIG_qt6=y
 
 #
 # PetaLinux RootFS Settings

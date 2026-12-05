@@ -826,7 +826,7 @@
       },
       "display_controller_0": {
         "vlnv": "xilinx.com:user:display_controller:1.0",
-        "ip_revision": "38",
+        "ip_revision": "41",
         "xci_name": "system_display_controller_0_0",
         "xci_path": "ip\\system_display_controller_0_0\\system_display_controller_0_0.xci",
         "inst_hier_path": "display_controller_0",
@@ -836,7 +836,7 @@
             "value": "128"
           },
           "C_M_AXI_TARGET_SLAVE_BASE_ADDR": {
-            "value": "0x10000000"
+            "value": "0x30000000"
           }
         },
         "interface_ports": {
@@ -924,9 +924,9 @@
           "axi_mem_intercon/ACLK",
           "axi_mem_intercon/S00_ACLK",
           "axi_mem_intercon/M00_ACLK",
-          "display_controller_0/m_axi_aclk",
           "processing_system7_0/S_AXI_HP0_ACLK",
-          "rst_ps7_0_50M/slowest_sync_clk"
+          "rst_ps7_0_50M/slowest_sync_clk",
+          "display_controller_0/m_axi_aclk"
         ]
       },
       "processing_system7_0_FCLK_RESET0_N": {

@@ -1,10 +1,18 @@
 menu "user packages " 
+config displayer  
+	 bool "displayer"
+	 help
+	
 config gpio-demo  
 	 bool "gpio-demo"
 	 help
 	
 config peekpoke  
 	 bool "peekpoke"
+	 help
+	
+config qt6  
+	 bool "qt6"
 	 help
 	
 endmenu

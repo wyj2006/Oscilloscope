@@ -189,10 +189,10 @@ module video_generator #(
             if (read_index == H_DISP * V_DISP - 1) begin
               read_index <= 0;
               axi_araddr <= 0;
-              case (m_axi_rdata[31:30])
-                'b11: frame_addr <= frame_addr == 0 ? H_DISP * V_DISP * 4 : 0;
-                default: frame_addr <= frame_addr;
-              endcase
+              // case (m_axi_rdata[31:30])
+              //   'b11: frame_addr <= frame_addr == 0 ? H_DISP * V_DISP * 4 : 0;
+              //   default: frame_addr <= frame_addr;
+              // endcase
             end
           end else if (m_axi_rvalid && m_axi_rlast) begin
             m_axi_arvalid <= 1;

@@ -67,17 +67,30 @@ module display_controller #(
 );
 
   //1920*1080分辨率时序参数
-  parameter integer H_SYNC = 12'd44;  //行同步
-  parameter integer H_BACK = 12'd148;  //行显示后沿
-  parameter integer H_DISP = 12'd1920;  //行有效数据
-  parameter integer H_FRONT = 12'd88;  //行显示前沿
-  parameter integer H_TOTAL = 12'd2200;  //行扫描周期
+  //   parameter integer H_SYNC = 12'd44;  //行同步
+  //   parameter integer H_BACK = 12'd148;  //行显示后沿
+  //   parameter integer H_DISP = 12'd1920;  //行有效数据
+  //   parameter integer H_FRONT = 12'd88;  //行显示前沿
+  //   parameter integer H_TOTAL = 12'd2200;  //行扫描周期
 
-  parameter integer V_SYNC = 12'd5;  //场同步
-  parameter integer V_BACK = 12'd36;  //场显示后沿
-  parameter integer V_DISP = 12'd1080;  //场有效数据
-  parameter integer V_FRONT = 12'd4;  //场显示前沿
-  parameter integer V_TOTAL = 12'd1125;  //场扫描周期
+  //   parameter integer V_SYNC = 12'd5;  //场同步
+  //   parameter integer V_BACK = 12'd36;  //场显示后沿
+  //   parameter integer V_DISP = 12'd1080;  //场有效数据
+  //   parameter integer V_FRONT = 12'd4;  //场显示前沿
+  //   parameter integer V_TOTAL = 12'd1125;  //场扫描周期
+
+  //1280*720 分辨率时序参数
+  parameter integer H_SYNC = 11'd40;  //行同步
+  parameter integer H_BACK = 11'd220;  //行显示后沿
+  parameter integer H_DISP = 11'd1280;  //行有效数据
+  parameter integer H_FRONT = 11'd110;  //行显示前沿
+  parameter integer H_TOTAL = 11'd1650;  //行扫描周期
+
+  parameter integer V_SYNC = 11'd5;  //场同步
+  parameter integer V_BACK = 11'd20;  //场显示后沿
+  parameter integer V_DISP = 11'd720;  //场有效数据
+  parameter integer V_FRONT = 11'd5;  //场显示前沿
+  parameter integer V_TOTAL = 11'd750;  //场扫描周期
 
   logic        pixel_clk;
   logic        pixel_clk_5x;

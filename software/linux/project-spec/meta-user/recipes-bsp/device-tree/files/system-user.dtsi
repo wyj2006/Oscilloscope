@@ -1,3 +1,24 @@
 /include/ "system-conf.dtsi"
 / {
+    reserved-memory {
+        #address-cells = <1>;
+        #size-cells = <1>;
+        ranges;
+
+        fb0: framebuffer@30000000 {
+            reg = <0x30000000 0x00800000>;
+            no-map;
+        };
+    };
+
+    chosen {
+        framebuffer@30000000 {
+            compatible = "simple-framebuffer";
+            memory-region = <&fb0>;
+            width  = <1280>;
+            height = <720>;
+            stride = <5120>; 
+            format = "x8r8g8b8";
+        };
+    };
 };

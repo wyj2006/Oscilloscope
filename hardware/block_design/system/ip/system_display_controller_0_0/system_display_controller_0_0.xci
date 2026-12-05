@@ -4,11 +4,11 @@
     "xci_name": "system_display_controller_0_0",
     "cell_name": "display_controller_0",
     "component_reference": "xilinx.com:user:display_controller:1.0",
-    "ip_revision": "38",
+    "ip_revision": "41",
     "gen_directory": ".",
     "parameters": {
       "component_parameters": {
-        "C_M_AXI_TARGET_SLAVE_BASE_ADDR": [ { "value": "0x10000000", "value_src": "user", "resolve_type": "user", "format": "bitString", "usage": "all" } ],
+        "C_M_AXI_TARGET_SLAVE_BASE_ADDR": [ { "value": "0x30000000", "value_src": "user", "resolve_type": "user", "format": "bitString", "usage": "all" } ],
         "C_M_AXI_BURST_LEN": [ { "value": "128", "value_src": "user", "resolve_type": "user", "format": "long", "usage": "all" } ],
         "C_M_AXI_ID_WIDTH": [ { "value": "1", "resolve_type": "user", "format": "long", "usage": "all" } ],
         "C_M_AXI_ADDR_WIDTH": [ { "value": "32", "resolve_type": "user", "format": "long", "enabled": false, "usage": "all" } ],
@@ -21,7 +21,7 @@
         "Component_Name": [ { "value": "system_display_controller_0_0", "resolve_type": "user", "usage": "all" } ]
       },
       "model_parameters": {
-        "C_M_AXI_TARGET_SLAVE_BASE_ADDR": [ { "value": "0x10000000", "resolve_type": "generated", "format": "bitString", "usage": "all" } ],
+        "C_M_AXI_TARGET_SLAVE_BASE_ADDR": [ { "value": "0x30000000", "resolve_type": "generated", "format": "bitString", "usage": "all" } ],
         "C_M_AXI_BURST_LEN": [ { "value": "128", "resolve_type": "generated", "format": "long", "usage": "all" } ],
         "C_M_AXI_ID_WIDTH": [ { "value": "1", "resolve_type": "generated", "format": "long", "usage": "all" } ],
         "C_M_AXI_ADDR_WIDTH": [ { "value": "32", "resolve_type": "generated", "format": "long", "usage": "all" } ],
@@ -47,7 +47,7 @@
       },
       "runtime_parameters": {
         "IPCONTEXT": [ { "value": "IP_Integrator" } ],
-        "IPREVISION": [ { "value": "38" } ],
+        "IPREVISION": [ { "value": "41" } ],
         "MANAGED": [ { "value": "TRUE" } ],
         "OUTPUTDIR": [ { "value": "." } ],
         "SELECTEDSIMMODEL": [ { "value": "" } ],
@@ -268,5 +268,5 @@
       }
     }
   },
-  "checksum": "c4f0accf"
+  "checksum": "6949a3b9"
 }

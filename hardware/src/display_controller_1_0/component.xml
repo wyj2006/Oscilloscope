@@ -469,7 +469,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>viewChecksum</spirit:name>
-            <spirit:value>0917d9d6</spirit:value>
+            <spirit:value>2dd9230e</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -491,7 +491,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>viewChecksum</spirit:name>
-            <spirit:value>94cc746e</spirit:value>
+            <spirit:value>966af5a5</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -1472,7 +1472,6 @@
       <spirit:file>
         <spirit:name>ip/pixel_clk_gen/pixel_clk_gen.xci</spirit:name>
         <spirit:userFileType>xci</spirit:userFileType>
-        <spirit:userFileType>CELL_NAME_pixel_clk_gen</spirit:userFileType>
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/async_reset_sync.sv</spirit:name>
@@ -1497,7 +1496,6 @@
       <spirit:file>
         <spirit:name>ip/blk_mem_gen/blk_mem_gen.xci</spirit:name>
         <spirit:userFileType>xci</spirit:userFileType>
-        <spirit:userFileType>CELL_NAME_video_generator/blk_mem_gen</spirit:userFileType>
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/video_generator.sv</spirit:name>
@@ -1506,7 +1504,7 @@
       <spirit:file>
         <spirit:name>hdl/display_controller.sv</spirit:name>
         <spirit:fileType>systemVerilogSource</spirit:fileType>
-        <spirit:userFileType>CHECKSUM_c857e6ad</spirit:userFileType>
+        <spirit:userFileType>CHECKSUM_a6acb26c</spirit:userFileType>
       </spirit:file>
     </spirit:fileSet>
     <spirit:fileSet>
@@ -1534,7 +1532,6 @@
       <spirit:file>
         <spirit:name>ip/pixel_clk_gen/pixel_clk_gen.xci</spirit:name>
         <spirit:userFileType>xci</spirit:userFileType>
-        <spirit:userFileType>CELL_NAME_pixel_clk_gen</spirit:userFileType>
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/async_reset_sync.sv</spirit:name>
@@ -1559,7 +1556,6 @@
       <spirit:file>
         <spirit:name>ip/blk_mem_gen/blk_mem_gen.xci</spirit:name>
         <spirit:userFileType>xci</spirit:userFileType>
-        <spirit:userFileType>CELL_NAME_video_generator/blk_mem_gen</spirit:userFileType>
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/video_generator.sv</spirit:name>
@@ -1701,14 +1697,14 @@
         <xilinx:xpmLibrary>XPM_CDC</xilinx:xpmLibrary>
         <xilinx:xpmLibrary>XPM_MEMORY</xilinx:xpmLibrary>
       </xilinx:xpmLibraries>
-      <xilinx:coreRevision>38</xilinx:coreRevision>
-      <xilinx:coreCreationDateTime>2026-11-28T04:06:08Z</xilinx:coreCreationDateTime>
+      <xilinx:coreRevision>41</xilinx:coreRevision>
+      <xilinx:coreCreationDateTime>2026-12-05T09:20:22Z</xilinx:coreCreationDateTime>
     </xilinx:coreExtensions>
     <xilinx:packagingInfo>
       <xilinx:xilinxVersion>2026.2</xilinx:xilinxVersion>
       <xilinx:checksum xilinx:scope="busInterfaces" xilinx:value="4574be24"/>
       <xilinx:checksum xilinx:scope="addressSpaces" xilinx:value="8dc41e8b"/>
-      <xilinx:checksum xilinx:scope="fileGroups" xilinx:value="66628e34"/>
+      <xilinx:checksum xilinx:scope="fileGroups" xilinx:value="063867e4"/>
       <xilinx:checksum xilinx:scope="ports" xilinx:value="9cddd50c"/>
       <xilinx:checksum xilinx:scope="hdlParameters" xilinx:value="527521a1"/>
       <xilinx:checksum xilinx:scope="parameters" xilinx:value="ac9d83ca"/>

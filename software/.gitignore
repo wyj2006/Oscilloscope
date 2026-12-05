@@ -24,3 +24,6 @@
 !**/_ide/launch.json
 _ide/logs
 _ide/.wsdata
+
+.Xil
+*.old

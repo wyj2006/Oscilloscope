@@ -29,8 +29,8 @@ module video_driver #(
   logic data_req;
 
   assign rgb = de ? pixel_data : 24'd0;
-  assign hsync = (cnt_h < H_SYNC) ? 1'b0 : 1'b1;
-  assign vsync = (cnt_v < V_SYNC) ? 1'b0 : 1'b1;
+  assign hsync = cnt_h < H_SYNC;
+  assign vsync = cnt_v < V_SYNC;
 
   assign pixel_xpos = data_req ? cnt_h + 11'd2 - H_SYNC - H_BACK : 0;
 
