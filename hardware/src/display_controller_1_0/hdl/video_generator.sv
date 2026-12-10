@@ -1,6 +1,5 @@
 module video_generator #(
     // Parameters of Axi Master Bus Interface M_AXI
-    parameter integer C_M_AXI_TARGET_SLAVE_BASE_ADDR = 32'h10000000,
     parameter integer C_M_AXI_BURST_LEN = 128,  //必须是H_DISP的因数
     parameter integer C_M_AXI_ID_WIDTH = 1,
     parameter integer C_M_AXI_ADDR_WIDTH = 32,
@@ -69,12 +68,14 @@ module video_generator #(
     input logic m_axi_rvalid,
     output logic m_axi_rready,
 
-    input  bit          pixel_clk,
-    input  logic [11:0] cnt_v,
-    input  logic [11:0] cnt_h,
-    input        [10:0] pixel_xpos,  //像素点横坐标
-    input        [10:0] pixel_ypos,  //像素点纵坐标
-    output logic [23:0] pixel_data   //像素点数据
+    input  logic                            pixel_clk,
+    input  logic [                    11:0] cnt_v,
+    input  logic [                    11:0] cnt_h,
+    input  logic [                    10:0] pixel_xpos,  //像素点横坐标
+    input  logic [                    10:0] pixel_ypos,  //像素点纵坐标
+    output logic [                    23:0] pixel_data,  //像素点数据
+    input  logic [C_M_AXI_ADDR_WIDTH-1 : 0] frame_base,
+    output logic                            flip
 );
 
   function automatic integer clogb2(input integer bit_depth);
@@ -93,7 +94,6 @@ module video_generator #(
   parameter integer C_TRANSACTIONS_NUM = clogb2(C_M_AXI_BURST_LEN - 1);
 
   logic [C_M_AXI_ADDR_WIDTH-1 : 0] axi_araddr;
-  logic [C_M_AXI_ADDR_WIDTH-1 : 0] frame_addr;
   logic [C_TRANSACTIONS_NUM+2 : 0] burst_size_bytes;
   logic [C_M_AXI_ADDR_WIDTH-1 : 0] read_index;
 
@@ -111,13 +111,18 @@ module video_generator #(
   logic [31:0] doutb;
   logic enb;
 
+  logic [C_M_AXI_ADDR_WIDTH-1 : 0] frame_base1;
+  logic fb_latch1;
+  logic fb_latch2;
+  logic fb_latch3;
+
   //只读不写
   assign m_axi_awvalid = 1'b0;
   assign m_axi_wvalid = 1'b0;
   assign m_axi_bready = 1'b0;
 
   assign m_axi_arid = 1'b0;
-  assign m_axi_araddr = C_M_AXI_TARGET_SLAVE_BASE_ADDR + frame_addr + axi_araddr;
+  assign m_axi_araddr = frame_base1 + axi_araddr;
   assign m_axi_arlen = C_M_AXI_BURST_LEN - 1;
   assign m_axi_arsize = clogb2((C_M_AXI_DATA_WIDTH / 8) - 1);
   assign m_axi_arburst = 2'b01;
@@ -143,6 +148,22 @@ module video_generator #(
 
   always @(posedge m_axi_aclk) begin
     if (m_axi_aresetn == 0) begin
+      fb_latch2 <= 0;
+      fb_latch3 <= 0;
+      frame_base1 <= 0;
+      flip <= 0;
+    end else begin
+      fb_latch2 <= fb_latch1;
+      fb_latch3 <= fb_latch2;
+      if (fb_latch3) begin
+        frame_base1 <= frame_base;
+        flip <= 1;
+      end else flip <= 0;
+    end
+  end
+
+  always @(posedge m_axi_aclk) begin
+    if (m_axi_aresetn == 0) begin
       m_axi_arvalid <= 0;
       m_axi_rready <= 0;
       axi_araddr <= 0;
@@ -152,7 +173,6 @@ module video_generator #(
       cache_index <= 0;  //复位时switch_cache1为1, 所以最终cache_index和cur_cache会错开
       switch_cache2 <= 0;
       switch_cache3 <= 0;
-      frame_addr <= 0;
     end else begin
       switch_cache2 <= switch_cache1;
       switch_cache3 <= switch_cache2;
@@ -189,10 +209,6 @@ module video_generator #(
             if (read_index == H_DISP * V_DISP - 1) begin
               read_index <= 0;
               axi_araddr <= 0;
-              // case (m_axi_rdata[31:30])
-              //   'b11: frame_addr <= frame_addr == 0 ? H_DISP * V_DISP * 4 : 0;
-              //   default: frame_addr <= frame_addr;
-              // endcase
             end
           end else if (m_axi_rvalid && m_axi_rlast) begin
             m_axi_arvalid <= 1;
@@ -203,6 +219,12 @@ module video_generator #(
         default: state <= state;
       endcase
     end
+  end
+
+  always @(posedge pixel_clk) begin
+    if (m_axi_aresetn == 0) fb_latch1 <= 0;
+    else if (cnt_v == 0 && cnt_h == 0) fb_latch1 <= 1;
+    else fb_latch1 <= 0;
   end
 
   always @(posedge pixel_clk) begin

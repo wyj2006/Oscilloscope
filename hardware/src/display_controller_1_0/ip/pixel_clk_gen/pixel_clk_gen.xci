@@ -2,6 +2,7 @@
   "schema": "xilinx.com:schema:json_instance:1.0",
   "ip_inst": {
     "xci_name": "pixel_clk_gen",
+    "cell_name": "pixel_clk_gen",
     "component_reference": "xilinx.com:ip:clk_wiz:6.0",
     "ip_revision": "20",
     "gen_directory": "d:/codes/oscilloscope/hardware/managed_ip_project/managed_ip_project.tmp/display_controller_v1_0_project/display_controller_v1_0_project.gen/sources_1/ip/pixel_clk_gen",
@@ -604,7 +605,7 @@
         "SHAREDDIR": [ { "value": "." } ],
         "SWPRODUCT": [ { "value": "Vivado" } ],
         "SWVERSION": [ { "value": "2026.2" } ],
-        "SYNTHESISFLOW": [ { "value": "OUT_OF_CONTEXT" } ]
+        "SYNTHESISFLOW": [ { "value": "GLOBAL" } ]
       }
     },
     "boundary": {
@@ -687,5 +688,5 @@
       }
     }
   },
-  "checksum": "e84f034a"
+  "checksum": "2fc237ff"
 }

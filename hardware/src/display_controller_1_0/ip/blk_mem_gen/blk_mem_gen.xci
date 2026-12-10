@@ -2,6 +2,7 @@
   "schema": "xilinx.com:schema:json_instance:1.0",
   "ip_inst": {
     "xci_name": "blk_mem_gen",
+    "cell_name": "video_generator/blk_mem_gen",
     "component_reference": "xilinx.com:ip:blk_mem_gen:8.4",
     "ip_revision": "14",
     "gen_directory": "d:/codes/oscilloscope/hardware/managed_ip_project/managed_ip_project.tmp/display_controller_v1_0_project/display_controller_v1_0_project.gen/sources_1/ip/blk_mem_gen",
@@ -181,7 +182,7 @@
         "SHAREDDIR": [ { "value": "." } ],
         "SWPRODUCT": [ { "value": "Vivado" } ],
         "SWVERSION": [ { "value": "2026.2" } ],
-        "SYNTHESISFLOW": [ { "value": "OUT_OF_CONTEXT" } ]
+        "SYNTHESISFLOW": [ { "value": "GLOBAL" } ]
       }
     },
     "boundary": {
@@ -281,5 +282,5 @@
       }
     }
   },
-  "checksum": "27cfc093"
+  "checksum": "c87ebcec"
 }

@@ -96,7 +96,7 @@
 			xlnx,pcw-nor-sram-cs0-we-time = <0>;
 			xlnx,pcw-uiparam-ddr-speed-bin = "DDR3_1066F";
 			xlnx,pcw-ddr-port3-hpr-enable = <0>;
-			xlnx,pcw-irq-f2p-intr = <0>;
+			xlnx,pcw-irq-f2p-intr = <1>;
 			xlnx,pcw-trace-peripheral-enable = <0>;
 			xlnx,pcw-enet0-grp-mdio-io = "<Select>";
 			xlnx,pcw-mio-15-iotype = "LVCMOS , 3.3V";
@@ -151,7 +151,7 @@
 			xlnx,pcw-nor-grp-sram-cs0-enable = <0>;
 			xlnx,pcw-clk1-freq = <10000000>;
 			xlnx,pcw-mio-48-slew = "<Select>";
-			xlnx,pcw-m-axi-gp0-freqmhz = <10>;
+			xlnx,pcw-m-axi-gp0-freqmhz = <150>;
 			xlnx,pcw-ttc0-clk2-peripheral-divisor0 = <1>;
 			xlnx,pcw-mio-45-slew = "slow";
 			xlnx,pcw-mio-23-iotype = "<Select>";
@@ -385,7 +385,7 @@
 			xlnx,pcw-uiparam-ddr-dq-1-length-mm = <0>;
 			xlnx,pcw-mio-45-direction = "inout";
 			xlnx,pcw-uart-peripheral-divisor0 = <18>;
-			xlnx,use-m-axi-gp0 = <0>;
+			xlnx,use-m-axi-gp0 = <1>;
 			xlnx,pcw-mio-primitive = <54>;
 			xlnx,pcw-ddr-priority-readport-0 = "<Select>";
 			xlnx,use-m-axi-gp1 = <0>;
@@ -609,7 +609,7 @@
 			xlnx,pcw-mio-6-slew = "<Select>";
 			xlnx,pcw-mio-7-iotype = "<Select>";
 			xlnx,pcw-mio-44-iotype = "LVCMOS , 1.8V";
-			xlnx,pcw-use-fabric-interrupt = <0>;
+			xlnx,pcw-use-fabric-interrupt = <1>;
 			xlnx,pcw-act-ttc1-clk0-peripheral-freqmhz = <0x69f6bcb>;
 			xlnx,pcw-mio-3-slew = "<Select>";
 			xlnx,pcw-sd1-grp-cd-io = "<Select>";
@@ -713,7 +713,7 @@
 			xlnx,pcw-mio-13-pullup = "<Select>";
 			xlnx,pcw-ps7-si-rev = "PRODUCTION";
 			xlnx,pcw-can0-peripheral-enable = <0>;
-			xlnx,pcw-use-m-axi-gp0 = <0>;
+			xlnx,pcw-use-m-axi-gp0 = <1>;
 			xlnx,pcw-en-emio-cd-sdio0 = <0>;
 			xlnx,pcw-uart0-uart0-io = "MIO , 14 , .. , 15";
 			xlnx,pcw-use-m-axi-gp1 = <0>;
@@ -1006,6 +1006,13 @@
 			xlnx,ip-name = "ps7_afi";
 			reg = <0xf800b000 0x1000>;
 			xlnx,name = "ps7_afi_3";
+		};
+		ps7_m_axi_gp0: ps7-m-axi-gp@40000000 {
+			compatible = "xlnx,ps7-m-axi-gp-1.00.a";
+			status = "okay";
+			xlnx,ip-name = "ps7_m_axi_gp";
+			reg = <0x40000000 0x40000000>;
+			xlnx,name = "ps7_m_axi_gp0";
 		};
 	};
 	&uart0 {

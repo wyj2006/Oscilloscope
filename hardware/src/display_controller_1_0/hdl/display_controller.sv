@@ -3,7 +3,6 @@
 
 module display_controller #(
     // Parameters of Axi Master Bus Interface M_AXI
-    parameter integer C_M_AXI_TARGET_SLAVE_BASE_ADDR = 32'h10000000,
     parameter integer C_M_AXI_BURST_LEN = 128,  //必须是H_DISP的因数
     parameter integer C_M_AXI_ID_WIDTH = 1,
     parameter integer C_M_AXI_ADDR_WIDTH = 32,
@@ -12,7 +11,10 @@ module display_controller #(
     parameter integer C_M_AXI_ARUSER_WIDTH = 0,
     parameter integer C_M_AXI_WUSER_WIDTH = 0,
     parameter integer C_M_AXI_RUSER_WIDTH = 0,
-    parameter integer C_M_AXI_BUSER_WIDTH = 0
+    parameter integer C_M_AXI_BUSER_WIDTH = 0,
+
+    parameter integer C_S_AXI_DATA_WIDTH = 32,
+    parameter integer C_S_AXI_ADDR_WIDTH = 32
 ) (
     // Ports of Axi Master Bus Interface M_AXI
     input logic m_axi_aclk,
@@ -60,10 +62,33 @@ module display_controller #(
     input logic m_axi_rvalid,
     output logic m_axi_rready,
 
+    input logic s_axi_aclk,
+    input logic s_axi_aresetn,
+    input logic [C_S_AXI_ADDR_WIDTH-1 : 0] s_axi_awaddr,
+    input logic [2 : 0] s_axi_awprot,
+    input logic s_axi_awvalid,
+    output logic s_axi_awready,
+    input logic [C_S_AXI_DATA_WIDTH-1 : 0] s_axi_wdata,
+    input logic [(C_S_AXI_DATA_WIDTH/8)-1 : 0] s_axi_wstrb,
+    input logic s_axi_wvalid,
+    output logic s_axi_wready,
+    output logic [1 : 0] s_axi_bresp,
+    output logic s_axi_bvalid,
+    input logic s_axi_bready,
+    input logic [C_S_AXI_ADDR_WIDTH-1 : 0] s_axi_araddr,
+    input logic [2 : 0] s_axi_arprot,
+    input logic s_axi_arvalid,
+    output logic s_axi_arready,
+    output logic [C_S_AXI_DATA_WIDTH-1 : 0] s_axi_rdata,
+    output logic [1 : 0] s_axi_rresp,
+    output logic s_axi_rvalid,
+    input logic s_axi_rready,
+
     output logic       tmds_clk_p,
     output logic       tmds_clk_n,
     output logic [2:0] tmds_data_p,
-    output logic [2:0] tmds_data_n
+    output logic [2:0] tmds_data_n,
+    output logic       interrupt
 );
 
   //1920*1080分辨率时序参数
@@ -92,20 +117,29 @@ module display_controller #(
   parameter integer V_FRONT = 11'd5;  //场显示前沿
   parameter integer V_TOTAL = 11'd750;  //场扫描周期
 
-  logic        pixel_clk;
-  logic        pixel_clk_5x;
-  logic        clk_locked;
+  logic                            pixel_clk;
+  logic                            pixel_clk_5x;
+  logic                            clk_locked;
 
-  logic [10:0] pixel_xpos;
-  logic [10:0] pixel_ypos;
-  logic [23:0] pixel_data;
-  logic [11:0] cnt_v;
-  logic [11:0] cnt_h;
+  logic [                    10:0] pixel_xpos;
+  logic [                    10:0] pixel_ypos;
+  logic [                    23:0] pixel_data;
+  logic [                    11:0] cnt_v;
+  logic [                    11:0] cnt_h;
+  logic                            flip;
 
-  logic        hsync;
-  logic        vsync;
-  logic        de;
-  logic [23:0] rgb;
+  logic                            hsync;
+  logic                            vsync;
+  logic                            de;
+  logic [                    23:0] rgb;
+
+  logic [C_S_AXI_ADDR_WIDTH-1 : 0] axi_awaddr;
+  logic                            aw_en;
+  logic [C_S_AXI_ADDR_WIDTH-1 : 0] axi_araddr;
+
+  logic [C_M_AXI_ADDR_WIDTH-1 : 0] frame_base;
+  logic                            irq_status;
+  logic                            irq_en;
 
   pixel_clk_gen pixel_clk_gen (
       .clk_in1 (m_axi_aclk),
@@ -162,7 +196,6 @@ module display_controller #(
   );
 
   video_generator #(
-      .C_M_AXI_TARGET_SLAVE_BASE_ADDR(C_M_AXI_TARGET_SLAVE_BASE_ADDR),
       .C_M_AXI_BURST_LEN(C_M_AXI_BURST_LEN),
       .C_M_AXI_ID_WIDTH(C_M_AXI_ID_WIDTH),
       .C_M_AXI_ADDR_WIDTH(C_M_AXI_ADDR_WIDTH),
@@ -235,7 +268,110 @@ module display_controller #(
       .cnt_h(cnt_h),
       .pixel_xpos(pixel_xpos),
       .pixel_ypos(pixel_ypos),
-      .pixel_data(pixel_data)
+      .pixel_data(pixel_data),
+      .frame_base(frame_base),
+      .flip(flip)
   );
+
+  assign interrupt = irq_status && irq_en;
+
+  always @(posedge s_axi_aclk) begin
+    if (s_axi_aresetn == 1'b0) begin
+      s_axi_awready <= 1'b0;
+      aw_en <= 1'b1;
+    end else if (~s_axi_awready && s_axi_awvalid && s_axi_wvalid && aw_en) begin
+      s_axi_awready <= 1'b1;
+      aw_en <= 1'b0;
+    end else if (s_axi_bready && s_axi_bvalid) begin
+      aw_en <= 1'b1;
+      s_axi_awready <= 1'b0;
+    end else s_axi_awready <= 1'b0;
+  end
+
+  always @(posedge s_axi_aclk) begin
+    if (s_axi_aresetn == 1'b0) begin
+      axi_awaddr <= 0;
+    end else if (~s_axi_awready && s_axi_awvalid && s_axi_wvalid && aw_en) begin
+      axi_awaddr <= s_axi_awaddr;
+    end
+  end
+
+  always @(posedge s_axi_aclk) begin
+    if (s_axi_aresetn == 1'b0) begin
+      s_axi_wready <= 1'b0;
+    end else if (~s_axi_wready && s_axi_awvalid && s_axi_wvalid && aw_en) begin
+      s_axi_wready <= 1'b1;
+    end else begin
+      s_axi_wready <= 1'b0;
+    end
+  end
+
+  always @(posedge s_axi_aclk) begin
+    if (s_axi_aresetn == 1'b0) begin
+      frame_base <= 0;
+      irq_en <= 0;
+      irq_status <= 0;
+    end else begin
+      if (s_axi_wready && s_axi_wvalid && s_axi_awready && s_axi_awvalid) begin
+        case (axi_awaddr[7:0])
+          8'd0: begin
+            for (integer i = 0; i <= (C_S_AXI_DATA_WIDTH / 8) - 1; i = i + 1) begin
+              if (s_axi_wstrb[i] == 1) begin
+                frame_base[(i*8)+:8] <= s_axi_wdata[(i*8)+:8];
+              end
+            end
+          end
+          8'd4: if (s_axi_wstrb[0] == 1) irq_en <= s_axi_wdata[0];
+          8'd8: if (s_axi_wstrb[0] == 1) irq_status <= s_axi_wdata[0];
+          default: ;
+        endcase
+      end
+      if (flip) irq_status <= 1;
+    end
+  end
+
+  always @(posedge s_axi_aclk) begin
+    if (s_axi_aresetn == 1'b0) begin
+      s_axi_bvalid <= 0;
+      s_axi_bresp  <= 2'b0;
+    end else if (~s_axi_bvalid
+                && s_axi_awready && s_axi_awvalid &&  s_axi_wready && s_axi_wvalid) begin
+      s_axi_bvalid <= 1'b1;
+      s_axi_bresp  <= 2'b0;
+    end else if (s_axi_bready && s_axi_bvalid) s_axi_bvalid <= 1'b0;
+  end
+
+  always @(posedge s_axi_aclk) begin
+    if (s_axi_aresetn == 1'b0) begin
+      s_axi_arready <= 1'b0;
+      axi_araddr <= 32'b0;
+    end else if (~s_axi_arready && s_axi_arvalid) begin
+      s_axi_arready <= 1'b1;
+      axi_araddr <= s_axi_araddr;
+    end else s_axi_arready <= 1'b0;
+  end
+
+  always @(posedge s_axi_aclk) begin
+    if (s_axi_aresetn == 1'b0) begin
+      s_axi_rvalid <= 0;
+      s_axi_rresp  <= 0;
+    end else if (s_axi_arready && s_axi_arvalid && ~s_axi_rvalid) begin
+      s_axi_rvalid <= 1'b1;
+      s_axi_rresp  <= 2'b0;
+    end else if (s_axi_rvalid && s_axi_rready) s_axi_rvalid <= 1'b0;
+  end
+
+  always @(posedge s_axi_aclk) begin
+    if (s_axi_aresetn == 1'b0) begin
+      s_axi_rdata <= 0;
+    end else if (s_axi_arready & s_axi_arvalid & ~s_axi_rvalid) begin
+      case (axi_araddr[7:0])
+        8'd0: s_axi_rdata <= frame_base;
+        8'd4: s_axi_rdata <= irq_en;
+        8'd8: s_axi_rdata <= irq_status;
+        default: s_axi_rdata <= 0;
+      endcase
+    end
+  end
 
 endmodule

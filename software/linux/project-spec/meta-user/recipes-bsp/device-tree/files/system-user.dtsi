@@ -1,24 +1,26 @@
 /include/ "system-conf.dtsi"
+
 / {
     reserved-memory {
         #address-cells = <1>;
         #size-cells = <1>;
         ranges;
 
-        fb0: framebuffer@30000000 {
-            reg = <0x30000000 0x00800000>;
-            no-map;
+        linux,cma {
+            compatible = "shared-dma-pool";
+            reusable;
+            size = <0x02000000>;      /* 32 MiB，给 dumb buffer 用 */
+            linux,cma-default;
         };
     };
+};
 
-    chosen {
-        framebuffer@30000000 {
-            compatible = "simple-framebuffer";
-            memory-region = <&fb0>;
-            width  = <1280>;
-            height = <720>;
-            stride = <5120>; 
-            format = "x8r8g8b8";
-        };
+&amba {
+    mydisplay: display@40000000 {
+        compatible = "oscilloscope,mydisplay";
+        reg = <0x40000000 0x80>;
+        interrupt-parent = <&intc>;
+        interrupts = <0 61 4>;        /* IRQ_F2P[0] = SPI 61，高电平 */
+        status = "okay";
     };
 };

@@ -23,3 +23,4 @@ do_install() {
 }
 
 FILES:${PN} += "/usr/local/qt6"
+RDEPENDS:${PN} += "libdrm"
