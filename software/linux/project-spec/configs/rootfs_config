@@ -3761,7 +3761,7 @@ CONFIG_libdrm-tests=y
 CONFIG_imagefeature-ssh-server-openssh=y
 CONFIG_imagefeature-hwcodecs=y
 # CONFIG_imagefeature-package-management is not set
-# CONFIG_imagefeature-debug-tweaks is not set
+CONFIG_imagefeature-debug-tweaks=y
 # CONFIG_imagefeature-empty-root-password is not set
 # CONFIG_imagefeature-serial-autologin-root is not set
 # CONFIG_Init-manager-systemd is not set
@@ -3770,11 +3770,12 @@ CONFIG_Init-manager-sysvinit=y
 #
 # user packages 
 #
-CONFIG_displayer=y
 # CONFIG_gpio-demo is not set
 CONFIG_mydisplay=y
+CONFIG_oscilloscope=y
 # CONFIG_peekpoke is not set
 CONFIG_qt6=y
+CONFIG_sampler=y
 
 #
 # PetaLinux RootFS Settings

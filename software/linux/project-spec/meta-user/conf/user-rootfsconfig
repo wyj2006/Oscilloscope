@@ -4,5 +4,6 @@
 CONFIG_gpio-demo
 CONFIG_peekpoke
 CONFIG_qt6
-CONFIG_displayer
+CONFIG_oscilloscope
 CONFIG_mydisplay
+CONFIG_sampler

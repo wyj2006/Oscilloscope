@@ -13,6 +13,14 @@
 			clock-output-names = "fabric_clk";
 			clocks = <&clkc 15>;
 		};
+		afi1: afi1@f8009000 {
+			status = "okay";
+			compatible = "xlnx,afi-fpga";
+			#address-cells = <1>;
+			reg = <0xF8009000 0x1000>;
+			#size-cells = <0>;
+			xlnx,afi-width = <1>;
+		};
 		afi0: afi0@f8008000 {
 			status = "okay";
 			compatible = "xlnx,afi-fpga";
@@ -33,6 +41,19 @@
 			reg = <0x40000000 0x80>;
 			clocks = <&clkc 15>, <&clkc 15>;
 			xlnx,name = "display_controller_0";
+		};
+		sampler_0: sampler@40000100 {
+			interrupt-parent = <&intc>;
+			interrupts = < 0 30 4 >;
+			compatible = "xlnx,sampler-1.0";
+			status = "okay";
+			clock-names = "m_axi_aclk" , "s_axi_aclk";
+			xlnx,ip-name = "sampler";
+			interrupt-names = "interrupt";
+			xlnx,edk-iptype = "PERIPHERAL";
+			reg = <0x40000100 0x80>;
+			clocks = <&clkc 15>, <&clkc 15>;
+			xlnx,name = "sampler_0";
 		};
 	};
 };

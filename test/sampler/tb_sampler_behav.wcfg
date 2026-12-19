@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="tb_sampler_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="axi_vip_pkg" />
+            <top_module name="glbl" />
+            <top_module name="std" />
+            <top_module name="tb_sampler" />
+            <top_module name="test_design_axi_vip_0_0_pkg" />
+            <top_module name="test_design_axi_vip_1_0_pkg" />
+            <top_module name="vcomponents" />
+            <top_module name="xil_common_vip_pkg" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="0.000000 us"></ZoomStartTime>
+      <ZoomEndTime time="4,107.140001 us"></ZoomEndTime>
+      <Cursor1Time time="4,107.140000 us"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="533"></NameColumnWidth>
+      <ValueColumnWidth column_width="211"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="32" />
+   <wvobject fp_name="/tb_sampler/clk" type="logic">
+      <obj_property name="ElementShortName">clk</obj_property>
+      <obj_property name="ObjectShortName">clk</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_sampler/reset" type="logic">
+      <obj_property name="ElementShortName">reset</obj_property>
+      <obj_property name="ObjectShortName">reset</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_sampler/dut/test_design_i/sampler_0/inst/m_axi_awaddr" type="array">
+      <obj_property name="ElementShortName">m_axi_awaddr[31:0]</obj_property>
+      <obj_property name="ObjectShortName">m_axi_awaddr[31:0]</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_sampler/dut/test_design_i/sampler_0/inst/m_axi_awvalid" type="logic">
+      <obj_property name="ElementShortName">m_axi_awvalid</obj_property>
+      <obj_property name="ObjectShortName">m_axi_awvalid</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_sampler/dut/test_design_i/sampler_0/inst/m_axi_awready" type="logic">
+      <obj_property name="ElementShortName">m_axi_awready</obj_property>
+      <obj_property name="ObjectShortName">m_axi_awready</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_sampler/dut/test_design_i/sampler_0/inst/m_axi_wdata" type="array">
+      <obj_property name="ElementShortName">m_axi_wdata[31:0]</obj_property>
+      <obj_property name="ObjectShortName">m_axi_wdata[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_sampler/dut/test_design_i/sampler_0/inst/m_axi_wlast" type="logic">
+      <obj_property name="ElementShortName">m_axi_wlast</obj_property>
+      <obj_property name="ObjectShortName">m_axi_wlast</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_sampler/dut/test_design_i/sampler_0/inst/m_axi_wvalid" type="logic">
+      <obj_property name="ElementShortName">m_axi_wvalid</obj_property>
+      <obj_property name="ObjectShortName">m_axi_wvalid</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_sampler/dut/test_design_i/sampler_0/inst/m_axi_wready" type="logic">
+      <obj_property name="ElementShortName">m_axi_wready</obj_property>
+      <obj_property name="ObjectShortName">m_axi_wready</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_sampler/dut/test_design_i/sampler_0/inst/interrupt" type="logic">
+      <obj_property name="ElementShortName">interrupt</obj_property>
+      <obj_property name="ObjectShortName">interrupt</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_sampler/dut/test_design_i/sampler_0/inst/sample_en" type="logic">
+      <obj_property name="ElementShortName">sample_en</obj_property>
+      <obj_property name="ObjectShortName">sample_en</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_sampler/dut/test_design_i/sampler_0/inst/cache_base" type="array">
+      <obj_property name="ElementShortName">cache_base[31:0]</obj_property>
+      <obj_property name="ObjectShortName">cache_base[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_sampler/dut/test_design_i/sampler_0/inst/trigger_pos" type="array">
+      <obj_property name="ElementShortName">trigger_pos[31:0]</obj_property>
+      <obj_property name="ObjectShortName">trigger_pos[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_sampler/dut/test_design_i/sampler_0/inst/sample_size" type="array">
+      <obj_property name="ElementShortName">sample_size[31:0]</obj_property>
+      <obj_property name="ObjectShortName">sample_size[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_sampler/dut/test_design_i/sampler_0/inst/irq_en" type="logic">
+      <obj_property name="ElementShortName">irq_en</obj_property>
+      <obj_property name="ObjectShortName">irq_en</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_sampler/dut/test_design_i/sampler_0/inst/irq_status" type="logic">
+      <obj_property name="ElementShortName">irq_status</obj_property>
+      <obj_property name="ObjectShortName">irq_status</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_sampler/dut/test_design_i/sampler_0/inst/sample_data" type="array">
+      <obj_property name="ElementShortName">sample_data[31:0]</obj_property>
+      <obj_property name="ObjectShortName">sample_data[31:0]</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      <obj_property name="WaveformStyle">STYLE_ANALOG</obj_property>
+      <obj_property name="CellHeight">100</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_sampler/dut/test_design_i/sampler_0/inst/data_valid" type="logic">
+      <obj_property name="ElementShortName">data_valid</obj_property>
+      <obj_property name="ObjectShortName">data_valid</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_sampler/dut/test_design_i/sampler_0/inst/trigger" type="logic">
+      <obj_property name="ElementShortName">trigger</obj_property>
+      <obj_property name="ObjectShortName">trigger</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_sampler/dut/test_design_i/sampler_0/inst/axi_awaddr" type="array">
+      <obj_property name="ElementShortName">axi_awaddr[31:0]</obj_property>
+      <obj_property name="ObjectShortName">axi_awaddr[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_sampler/dut/test_design_i/sampler_0/inst/aw_en" type="logic">
+      <obj_property name="ElementShortName">aw_en</obj_property>
+      <obj_property name="ObjectShortName">aw_en</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_sampler/dut/test_design_i/sampler_0/inst/axi_araddr" type="array">
+      <obj_property name="ElementShortName">axi_araddr[31:0]</obj_property>
+      <obj_property name="ObjectShortName">axi_araddr[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_sampler/dut/test_design_i/sampler_0/inst/write_index" type="array">
+      <obj_property name="ElementShortName">write_index[31:0]</obj_property>
+      <obj_property name="ObjectShortName">write_index[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_sampler/dut/test_design_i/sampler_0/inst/cache_index" type="array">
+      <obj_property name="ElementShortName">cache_index[31:0]</obj_property>
+      <obj_property name="ObjectShortName">cache_index[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_sampler/dut/test_design_i/sampler_0/inst/counter" type="array">
+      <obj_property name="ElementShortName">counter[31:0]</obj_property>
+      <obj_property name="ObjectShortName">counter[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_sampler/dut/test_design_i/sampler_0/inst/writer/need_aw" type="logic">
+      <obj_property name="ElementShortName">need_aw</obj_property>
+      <obj_property name="ObjectShortName">need_aw</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_sampler/dut/test_design_i/sampler_0/inst/write_index" type="array">
+      <obj_property name="ElementShortName">write_index[31:0]</obj_property>
+      <obj_property name="ObjectShortName">write_index[31:0]</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_sampler/dut/test_design_i/sampler_0/inst/cache_index" type="array">
+      <obj_property name="ElementShortName">cache_index[31:0]</obj_property>
+      <obj_property name="ObjectShortName">cache_index[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_sampler/dut/test_design_i/sampler_0/inst/writer/addra" type="array">
+      <obj_property name="ElementShortName">addra[14:0]</obj_property>
+      <obj_property name="ObjectShortName">addra[14:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_sampler/dut/test_design_i/sampler_0/inst/writer/addrb" type="array">
+      <obj_property name="ElementShortName">addrb[14:0]</obj_property>
+      <obj_property name="ObjectShortName">addrb[14:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_sampler/dut/test_design_i/sampler_0/inst/writer/enb" type="logic">
+      <obj_property name="ElementShortName">enb</obj_property>
+      <obj_property name="ObjectShortName">enb</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_sampler/dut/test_design_i/sampler_0/inst/writer/state" type="array">
+      <obj_property name="ElementShortName">state[31:0]</obj_property>
+      <obj_property name="ObjectShortName">state[31:0]</obj_property>
+   </wvobject>
+</wave_config>

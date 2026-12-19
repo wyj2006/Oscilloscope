@@ -23,7 +23,7 @@
 		processing_system7_0: processing-system7@0 {
 			xlnx,pcw-act-enet0-peripheral-freqmhz = <10>;
 			xlnx,pcw-nor-grp-sram-cs1-io = "<Select>";
-			xlnx,num-f2p-intr-inputs = <1>;
+			xlnx,num-f2p-intr-inputs = <2>;
 			reg = <0x00000000 0x40000000>;
 			xlnx,pcw-mio-18-direction = "<Select>";
 			xlnx,pcw-nand-cycles-t-ar = <1>;
@@ -219,7 +219,7 @@
 			xlnx,pcw-dual-stack-qspi-data-mode = "<Select>";
 			xlnx,pcw-package-ddr-board-delay0 = <0x15ba8>;
 			xlnx,pcw-wdt-peripheral-divisor0 = <1>;
-			xlnx,s-axi-hp1-data-width = <64>;
+			xlnx,s-axi-hp1-data-width = <32>;
 			xlnx,pcw-package-ddr-board-delay1 = <0x124f8>;
 			xlnx,pcw-package-ddr-board-delay2 = <0x14c08>;
 			xlnx,pcw-uart0-baud-rate = <115200>;
@@ -269,6 +269,7 @@
 			xlnx,pcw-uiparam-ddr-clock-3-package-length = <0x4cb9f7c>;
 			xlnx,s-axi-hp3-data-width = <64>;
 			xlnx,pcw-mio-36-direction = "<Select>";
+			xlnx,pcw-uiparam-generate-summary = "NONE";
 			xlnx,pcw-qspi-qspi-io = "<Select>";
 			xlnx,pcw-fclk0-peripheral-clksrc = "IO , PLL";
 			xlnx,pcw-nand-cycles-t-clr = <1>;
@@ -348,7 +349,7 @@
 			xlnx,en-emio-enet1 = <0>;
 			xlnx,pcw-nor-cs0-we-time = <0>;
 			xlnx,use-s-axi-hp0 = <1>;
-			xlnx,use-s-axi-hp1 = <0>;
+			xlnx,use-s-axi-hp1 = <1>;
 			xlnx,use-s-axi-hp2 = <0>;
 			xlnx,use-s-axi-hp3 = <0>;
 			xlnx,pcw-enet1-peripheral-clksrc = "IO , PLL";
@@ -484,7 +485,7 @@
 			xlnx,pcw-uiparam-ddr-dq-0-length-mm = <0>;
 			xlnx,pcw-mio-27-slew = "<Select>";
 			xlnx,pcw-smc-peripheral-freqmhz = <100>;
-			xlnx,pcw-num-f2p-intr-inputs = <1>;
+			xlnx,pcw-num-f2p-intr-inputs = <2>;
 			xlnx,pcw-wdt-wdt-io = "<Select>";
 			xlnx,pcw-uiparam-ddr-dq-0-propogation-delay = <160>;
 			xlnx,pcw-mio-24-slew = "<Select>";
@@ -586,7 +587,7 @@
 			xlnx,pcw-uiparam-ddr-t-rc = <0x2e7ddb0>;
 			xlnx,pcw-uiparam-ddr-adv-enable = <0>;
 			xlnx,pcw-i2c-reset-enable = <0>;
-			xlnx,pcw-s-axi-hp1-freqmhz = <10>;
+			xlnx,pcw-s-axi-hp1-freqmhz = <150>;
 			xlnx,use-default-acp-user-val = <0>;
 			xlnx,pcw-act-i2c-peripheral-freqmhz = <50>;
 			xlnx,pcw-uiparam-ddr-t-faw = <40>;
@@ -673,7 +674,7 @@
 			xlnx,pcw-uiparam-ddr-dqs-2-propogation-delay = <160>;
 			xlnx,pcw-mio-42-direction = "inout";
 			xlnx,pcw-use-s-axi-hp0 = <1>;
-			xlnx,pcw-use-s-axi-hp1 = <0>;
+			xlnx,pcw-use-s-axi-hp1 = <1>;
 			xlnx,pcw-enet0-peripheral-divisor0 = <1>;
 			xlnx,pcw-mio-10-iotype = "LVCMOS , 3.3V";
 			xlnx,pcw-use-s-axi-hp2 = <0>;
@@ -722,7 +723,7 @@
 			xlnx,pcw-mio-6-iotype = "<Select>";
 			xlnx,pcw-mio-43-iotype = "LVCMOS , 1.8V";
 			xlnx,pcw-i2c1-reset-enable = <0>;
-			xlnx,pcw-s-axi-hp1-data-width = <64>;
+			xlnx,pcw-s-axi-hp1-data-width = <32>;
 			xlnx,pcw-trace-grp-8bit-enable = <0>;
 			xlnx,dqs-width = <4>;
 			xlnx,fclk-clk1-buf;
@@ -875,7 +876,7 @@
 			xlnx,pcw-en-emio-wp-sdio0 = <0>;
 			xlnx,pcw-p2f-usb1-intr = <0>;
 			xlnx,pcw-en-emio-wp-sdio1 = <0>;
-			xlnx,pcw-m-axi-gp1-freqmhz = <10>;
+			xlnx,pcw-m-axi-gp1-freqmhz = <150>;
 			xlnx,pcw-p2f-spi0-intr = <0>;
 			xlnx,pcw-sd0-grp-pow-io = "<Select>";
 			xlnx,pcw-mio-33-iotype = "<Select>";

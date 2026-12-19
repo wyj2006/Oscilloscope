@@ -330,7 +330,7 @@ static void mydisp_remove(struct platform_device *pdev)
 }
 
 static const struct of_device_id mydisp_of_match[] = {
-    {.compatible = "oscilloscope,mydisplay"},
+    {.compatible = "xlnx,display-controller-1.0"},
     {}};
 MODULE_DEVICE_TABLE(of, mydisp_of_match);
 

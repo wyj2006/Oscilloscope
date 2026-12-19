@@ -203,6 +203,7 @@ drv_info:
     driver: xadcps
     ip_name: ps7_xadc
     path: D:\AMDDesignTools\2026.2\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\xadcps_v2_8
+  sampler_0: None
 lib_info:
   xiltimer:
     path: D:\AMDDesignTools\2026.2\Vitis\data\embeddedsw\lib\sw_services\xiltimer_v2_5

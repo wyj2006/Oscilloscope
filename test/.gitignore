@@ -1,0 +1,17 @@
+hdl
+hw_handoff
+ipshared
+sim
+synth
+**/test_design/*.xdc
+**/test_design/*.sv
+**/test_design/*.sveo
+**/test_design/*.bda
+**/test_design/*.bxml
+**/test_design/*.veo
+**/test_design/*.vho
+
+**/test_design/ip/**/*
+!**/test_design/ip/*
+!**/test_design/ip/**/*.xci
+!**/test_design/ip/**/*.xml

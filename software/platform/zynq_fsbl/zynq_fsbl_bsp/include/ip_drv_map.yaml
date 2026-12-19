@@ -70,3 +70,6 @@ ps7_uart_0:
 ps7_xadc_0:
 - ps7_xadc
 - xadcps
+sampler_0:
+- sampler
+- None
